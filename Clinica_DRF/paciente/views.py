@@ -179,12 +179,15 @@ def pac_no_registrado_admin(request):
         datos = []
         for res in reserva:
             print("Ingresamos")
+            print(res.tipo_pago)
+            print(res)
             if res.fk_pac_no_register:
                 paciente = res.fk_pac_no_register
                 paciente_no_registrado = PacienteNoRegisterModel.objects.filter(
                     pk=paciente.id
                 )
                 for pac in paciente_no_registrado:
+
                     datos.append(
                         {
                             "id_paciente": pac.id,
@@ -214,7 +217,7 @@ def pac_no_registrado_admin(request):
                             "pago_realizado": res.pago_realizado,
                         }
                     )
-        print(datos)
+        print(f"Paciente: {pac.primer_nombre} - Tipo de Pago: {res.tipo_pago}")
         print("---------------------///****//")
         return Response(
             {"pacientes": datos},
@@ -223,7 +226,7 @@ def pac_no_registrado_admin(request):
         )
     except Exception as err:
         print(f"Unexpected {err=}, {type(err)=}")
-        return Response({"error": 1}, status=400)
+        return Response({"error": str(err)}, status=400)
 
 
 @api_view(["GET"])
