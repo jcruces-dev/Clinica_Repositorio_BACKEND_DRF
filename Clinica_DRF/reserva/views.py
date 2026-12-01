@@ -1350,8 +1350,6 @@ def historial_cli_pac_panel_secretaria(request, id):
         reserva = ReservaModel.objects.filter(fk_usuario=usuario.id)
         arr = []
         for res in reserva:
-            print("Entramos")
-            print("Ojo lko jair, aca es bello")
             print(res.fecha_reserva)
             arr.append(
                 {
