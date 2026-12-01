@@ -313,6 +313,7 @@ def pago_stripe_reserva_index(request):
         print("INGRESAMOS AL PAGO.")
         data = request.data.copy()
         print(data)
+        print("INGRESAMOS AL PAGO.")
         primer_nombre = data.get("primer_nombre")
         segundo_nombre = data.get("segundo_nombre")
         ap_paterno = data.get("ap_paterno")
@@ -454,8 +455,9 @@ def pago_stripe_reserva_index(request):
 @permission_classes([AllowAny])
 def confirmar_pago_stripe_exitoso(request):
     try:
-        print("Pago Realizado ÉXITOSO")
+        print("Pago Realizado ÉXITOSO---------------------------------------")
         print(request.data)
+        print("Pago Realizado ÉXITOSO---------------------------------------")
         reserva_uuid = request.data.get("reserva_uuid")
         stripe_payment_id = request.data.get("stripe_payment_id")
         print("Pago Realizado 2")
