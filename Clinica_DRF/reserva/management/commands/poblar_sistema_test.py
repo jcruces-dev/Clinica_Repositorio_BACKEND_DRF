@@ -8,12 +8,9 @@ from django.utils import timezone
 import uuid
 import hashlib
 import random
-<<<<<<< Updated upstream
-=======
 
 # Nueva librería para quitar tildes y ñ, esto espara la creación de los usuarios username.
 import unicodedata
->>>>>>> Stashed changes
 from datetime import datetime, timedelta
 
 # Importamos environ para leer el archivo .env
