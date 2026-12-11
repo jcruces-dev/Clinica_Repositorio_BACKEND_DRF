@@ -3,7 +3,7 @@
 # ==========================================================
 # Este pipeline:
 # 1. Ejecuta los tests.
-# 2. Construye imagen DEV y PROD.
+# 2. Construye imagen TEST y PROD.
 # 3. Publica ambas imágenes en GHCR.
 # 4. Actualiza automáticamente los manifiestos Kubernetes
 #    de Dev y Test (GitOps).
@@ -16,6 +16,7 @@ name: 2. CD - Deploy to Dev & Test
 # ----------------------------------------------------------
 on:
   # Cada push a main dispara el pipeline
+  # Esta es una de las partes principales de la estrategia GitOps: cada cambio en main dispara un despliegue automático.
   push:
     branches:
       - main
@@ -67,6 +68,8 @@ jobs:
 
       # ----------------------------------------------------
       # Descarga código fuente
+      # Recordar que esto: actions/checkout@v7, lo obtuvimos del marketplaces de GitHub Actions.
+      # actions/checkout@v7: Repositorios de GitHub (propietario/repositorio@ref).
       # ----------------------------------------------------
       - name: Checkout código
         uses: actions/checkout@v7
@@ -183,8 +186,7 @@ jobs:
 
           # ------------------------------------------------
           # IMPORTANTE:
-          # Busca tanto archivos .yaml como .yml
-          # Esto evita problemas si mezclas ambas extensiones
+          # Busca tanto archivos .yaml como .yml.
           # ------------------------------------------------
           find Dev Test -type f \( -name "*.yaml" -o -name "*.yml" \) \
           -exec sed -i \
